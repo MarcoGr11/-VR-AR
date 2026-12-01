@@ -211,6 +211,20 @@ public class ARObjectManipulator : MonoBehaviour
         }
     }
 
+    // Newly placed objects become the target of tap-to-move and two-finger gestures.
+    public void Select(ARInteractable interactable)
+    {
+        currentObject = interactable;
+    }
+
+    public void DeleteCurrent()
+    {
+        if (currentObject == null) return;
+        Destroy(currentObject.gameObject);
+        currentObject = null;
+        debugLastAction = "Deleted";
+    }
+
     private void HandleTwoFingers(ETouch touchZero, ETouch touchOne)
     {
         if (currentObject == null) return;
@@ -314,6 +328,7 @@ public class ARObjectManipulator : MonoBehaviour
         foreach (RaycastResult result in uiHits)
         {
             if (result.gameObject.GetComponentInParent<Selectable>() != null) return true;
+            if (result.gameObject.GetComponentInParent<Canvas>() != null) return true;
         }
         return false;
     }

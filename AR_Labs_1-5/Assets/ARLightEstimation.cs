@@ -57,11 +57,11 @@ public class ARLightEstimation : MonoBehaviour
         {
             brightness = light.averageBrightness.Value;
             mainLight.intensity = brightness * intensityMultiplier;
-            info.AppendLine($"Brightness: {brightness:F2}");
+            info.AppendLine($"Яскравість: {brightness:F2}");
         }
         else
         {
-            info.AppendLine("Brightness: n/a");
+            info.AppendLine("Яскравість: н/д");
         }
 
         if (light.averageColorTemperature.HasValue)
@@ -69,11 +69,11 @@ public class ARLightEstimation : MonoBehaviour
             float temperature = light.averageColorTemperature.Value;
             mainLight.colorTemperature = temperature;
             ambientTint = Mathf.CorrelatedColorTemperatureToRGB(temperature);
-            info.AppendLine($"Color temperature: {temperature:F0} K");
+            info.AppendLine($"Температура світла: {temperature:F0} K");
         }
         else
         {
-            info.AppendLine("Color temperature: n/a");
+            info.AppendLine("Температура світла: н/д");
         }
 
         if (light.colorCorrection.HasValue)

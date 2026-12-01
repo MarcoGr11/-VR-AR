@@ -4,8 +4,8 @@ using UnityEngine;
 public class FollowModeButton : MonoBehaviour
 {
     [SerializeField] private TMP_Text label;
-    [SerializeField] private string followText = "Follow camera";
-    [SerializeField] private string stopText = "Stop following";
+    [SerializeField] private string followText = "Слідувати за камерою";
+    [SerializeField] private string stopText = "Зупинити слідування";
 
     private void Start()
     {

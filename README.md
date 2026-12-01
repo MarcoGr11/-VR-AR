@@ -19,7 +19,10 @@
 - **Розміщення зброї.** `PlacementIndicator` показує приціл на площині, `PlaceGun` і `ARObjectManipulator` ставлять модель дотиком. Модель вибирається в меню `ObjectSelectionManager` (низькополігональні моделі з `Low Poly Guns`).
 - **Жести.** Переміщення, поворот і масштабування розміщеного об'єкта; `ARInteractable` міняє текстуру або колір при натисканні.
 - **Light Estimation.** `ARLightEstimation` бере яскравість і колір освітлення з камери і підлаштовує під них світло сцени.
-- **Режим слідування.** `FollowCamera` тримає об'єкт перед камерою з плавним рухом, кнопка `FollowModeButton` вмикає й вимикає цей режим.
+- **Режим слідування.** `FollowCamera` тримає об'єкт перед камерою з плавним рухом, кнопка `FollowModeButton` вмикає й вимикає цей режим для всієї розміщеної зброї.
+- **Керування.** Угорі кнопки «Площини», «Слідувати за камерою», «Видалити»; після розміщення з'являється підказка по жестах. Інтерфейс розкладений під портретний екран телефона (CanvasScaler 1080×1920).
+
+Меню `AR Labs` в Unity: `Fix Scene UI` відтворює розкладку інтерфейсу, `Build iOS (Xcode)` збирає Xcode-проєкт у `Builds/iOS`.
 
 ## VR-частина (лаби 6–11 і фінальний проєкт)
 
@@ -42,5 +45,5 @@
 
 1. Встановити Unity 6000.6.0f1 з модулем Android Build Support (для AR на iPhone ще iOS Build Support).
 2. Відкрити потрібну папку через Unity Hub. Перше відкриття довге: Unity генерує папку `Library`.
-3. AR: `File` → `Build Profiles` → Android → Build And Run на телефоні з підтримкою ARCore.
+3. AR на iPhone: меню `AR Labs` → `Build iOS (Xcode)`, відкрити `Builds/iOS/Unity-iPhone.xcodeproj`, у Signing & Capabilities вибрати свою команду, підключити iPhone і натиснути Run. На Android: `File` → `Build Profiles` → Android → Build And Run на телефоні з ARCore.
 4. VR: відкрити сцену `GunRange` і натиснути Play (працює XR Device Simulator), або зібрати APK через меню `GunRange` → `Final - Build APK` і встановити на Quest.

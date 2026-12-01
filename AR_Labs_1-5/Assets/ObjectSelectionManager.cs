@@ -23,6 +23,8 @@ public class ObjectSelectionManager : MonoBehaviour
     [SerializeField] private Button placeButton;
     [SerializeField] private TMP_Text selectedLabel;
     [SerializeField] private PlacementIndicator placementIndicator;
+    [SerializeField] private ARObjectManipulator manipulator;
+    [SerializeField] private GameObject gestureHint;
 
     [Header("Розміщення")]
     [SerializeField] private float spawnYawOffset = 90f;
@@ -34,6 +36,7 @@ public class ObjectSelectionManager : MonoBehaviour
     {
         CloseSelection();
         UpdateLabel();
+        if (gestureHint != null) gestureHint.SetActive(false);
     }
 
     private void Update()
@@ -80,8 +83,13 @@ public class ObjectSelectionManager : MonoBehaviour
         GameObject spawned = Instantiate(item.prefab, pose.position, rotation);
         spawned.transform.localScale = item.prefab.transform.localScale * item.scale;
 
-        if (makeInteractable && spawned.GetComponent<ARInteractable>() == null)
-            spawned.AddComponent<ARInteractable>();
+        if (!makeInteractable) return;
+
+        ARInteractable interactable = spawned.GetComponent<ARInteractable>();
+        if (interactable == null) interactable = spawned.AddComponent<ARInteractable>();
+        if (spawned.GetComponent<FollowCamera>() == null) spawned.AddComponent<FollowCamera>();
+        if (manipulator != null) manipulator.Select(interactable);
+        if (gestureHint != null) gestureHint.SetActive(true);
     }
 
     private void UpdateLabel()

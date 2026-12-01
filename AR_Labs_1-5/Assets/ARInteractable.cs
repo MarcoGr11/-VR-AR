@@ -51,8 +51,6 @@ public class ARInteractable : MonoBehaviour
 
     private void Awake()
     {
-        OriginalScale = transform.localScale;
-        baseScale = OriginalScale;
 
         foreach (Renderer r in GetComponentsInChildren<Renderer>())
         {
@@ -65,6 +63,13 @@ public class ARInteractable : MonoBehaviour
         }
 
         if (GetComponentInChildren<Collider>() == null) AddFittedBoxCollider();
+    }
+
+    // Start, not Awake: the spawner sets the item scale right after Instantiate.
+    private void Start()
+    {
+        OriginalScale = transform.localScale;
+        baseScale = OriginalScale;
     }
 
     public void RegisterTap()
