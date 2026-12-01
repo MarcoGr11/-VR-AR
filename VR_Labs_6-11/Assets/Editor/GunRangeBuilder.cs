@@ -597,7 +597,7 @@ public static class GunRangeBuilder
         PlayerSettings.colorSpace = ColorSpace.Linear;
         PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel32;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
         PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
         PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.Vulkan });
@@ -1667,11 +1667,27 @@ public static class GunRangeBuilder
         PrefabRayTargets();
 
         var android = NamedBuildTarget.Android;
-        PlayerSettings.SetApplicationIdentifier(android, "com.chnu.vrtour.babyn");
-        PlayerSettings.productName = "VR Tour Gun Range";
-        EditorUserBuildSettings.development = false;
+        ReleaseSettings();
         Save();
     }
+
+    // Values from the course build instruction: unique package, release build, only the tour scene.
+    [MenuItem("GunRange/Final - Release Settings")]
+    static void ReleaseSettings()
+    {
+        var android = NamedBuildTarget.Android;
+        PlayerSettings.SetApplicationIdentifier(android, "com.chnu.vrtour.babyn");
+        PlayerSettings.productName = "VR Tour Babyn";
+        PlayerSettings.bundleVersion = "1.0.0";
+        PlayerSettings.Android.bundleVersionCode = 1;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
+        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+        EditorUserBuildSettings.development = false;
+        AssetDatabase.SaveAssets();
+    }
+
+    [MenuItem("GunRange/Final - Build APK")]
+    static void BuildFinalApk() => BuildApk(ScenePath, $"Builds/VRTour_Babyn_v{PlayerSettings.Android.bundleVersionCode}.apk");
 
     // Wall between the armory and the range: an open firing window above the counter and a door on the east side.
     static void BuildPartition()
