@@ -1686,8 +1686,20 @@ public static class GunRangeBuilder
         AssetDatabase.SaveAssets();
     }
 
+    // The Character Controller stops locomotion at walls, but the camera itself can still lean or slide into them.
+    [MenuItem("GunRange/Final - Head Collision")]
+    public static void AddHeadCollision()
+    {
+        var body = Object.FindAnyObjectByType<CharacterController>();
+        var head = Camera.main.transform;
+        var guard = body.GetComponent<HeadCollision>();
+        if (guard == null) guard = body.gameObject.AddComponent<HeadCollision>();
+        SetRefs(guard, ("head", head), ("body", body));
+        Save();
+    }
+
     [MenuItem("GunRange/Final - Build APK")]
-    static void BuildFinalApk() => BuildApk(ScenePath, $"Builds/VRTour_Babyn_v{PlayerSettings.Android.bundleVersionCode}.apk");
+    public static void BuildFinalApk() => BuildApk(ScenePath, $"Builds/VRTour_Babyn_v{PlayerSettings.Android.bundleVersionCode}.apk");
 
     // Wall between the armory and the range: an open firing window above the counter and a door on the east side.
     static void BuildPartition()
