@@ -1694,7 +1694,7 @@ public static class GunRangeBuilder
         var head = Camera.main.transform;
         var guard = body.GetComponent<HeadCollision>();
         if (guard == null) guard = body.gameObject.AddComponent<HeadCollision>();
-        SetRefs(guard, ("head", head), ("body", body));
+        SetRefs(guard, ("head", head));
         Save();
     }
 
